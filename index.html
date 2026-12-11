@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>MSChat — by Matiti</title>
+<style>
+:root{--bg:#080c16;--panel:rgba(20,28,47,.72);--panel2:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f4f7ff;--muted:#9ba8c3;--blue:#6c8cff;--cyan:#5ee7f5;--purple:#b18cff;--good:#60e5b0;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24376b 0,transparent 35%),radial-gradient(ellipse at 95% 35%,#3a1e5c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.orb{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(100px);opacity:.2;animation:float 14s ease-in-out infinite alternate}.orb.one{background:#527dff;top:10%;left:-180px}.orb.two{background:#a64dff;right:-190px;top:48%;animation-delay:-5s}@keyframes float{to{transform:translate(70px,-45px) scale(1.2)}}.wrap{max-width:1220px;margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.7px;font-size:21px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7a9cff,#a16bff 60%,#5de7ef);display:grid;place-items:center;box-shadow:0 8px 30px #6c8cff55;font-size:19px}.by{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1.6px;text-transform:uppercase}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#ffffff0b;padding:8px 13px;border-radius:999px;color:var(--muted);font-size:12px}.live{color:#7df0bf}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#60e5b0;margin-right:7px;box-shadow:0 0 12px #60e5b0}.hero{text-align:center;max-width:850px;margin:0 auto 34px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#c3d0ff;border:1px solid #819cff44;background:#819cff12;border-radius:99px;padding:7px 12px;font-size:12px;margin-bottom:16px}.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-3px;margin:0 0 18px}.gradient{background:linear-gradient(100deg,#fff,#9bb4ff 48%,#c49aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:650px;margin:auto}.actions{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:13px;padding:11px 17px;background:#ffffff0b;transition:.2s}.btn:hover{transform:translateY(-2px);background:#ffffff16}.primary{border:0;background:linear-gradient(110deg,#668cff,#9c70ff);box-shadow:0 10px 28px #708cff44;font-weight:700}.primary:hover{filter:brightness(1.1)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:22px;box-shadow:var(--shadow)}.sidebar{padding:14px;position:sticky;top:18px}.side-label{color:#74819e;font-size:10px;letter-spacing:1.5px;font-weight:800;padding:12px 10px 7px}.nav{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;background:transparent;color:var(--muted);border-radius:12px;text-align:left;margin:2px 0;transition:.18s}.nav:hover,.nav.active{background:linear-gradient(100deg,#7695ff2c,#a778ff18);color:white}.nav .ico{width:20px;text-align:center}.side-bottom{margin-top:22px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}.side-bottom b{font-size:12px}.side-bottom p{font-size:11px;color:var(--muted);margin:5px 0 0}.content{min-height:590px;padding:24px}.page{display:none;animation:appear .3s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.page-head h2{margin:0;font-size:24px;letter-spacing:-.8px}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}.tag{font-size:11px;color:#a8baff;background:#7895ff18;border:1px solid #7895ff3d;padding:6px 10px;border-radius:99px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.feature,.setting,.room{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}.section-title{font-size:14px;margin:22px 0 11px}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature .ficon{font-size:22px;margin-bottom:10px}.feature h3{font-size:14px;margin:0 0 5px}.feature p{font-size:12px;color:var(--muted);margin:0}.chatbox{height:420px;border:1px solid var(--line);border-radius:17px;background:#080d19a8;display:flex;flex-direction:column;overflow:hidden}.chat-top{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chat-top b{font-size:13px}.messages{padding:17px;display:flex;flex-direction:column;gap:13px;overflow:auto;flex:1}.msg{display:flex;gap:9px;max-width:82%}.msg.mine{align-self:flex-end;flex-direction:row-reverse}.avatar{width:29px;height:29px;flex:0 0 29px;border-radius:10px;background:linear-gradient(135deg,#7295ff,#a975ff);display:grid;place-items:center;font-size:12px;font-weight:800}.bubble{background:#ffffff0c;border:1px solid var(--line);padding:10px 12px;border-radius:4px 14px 14px 14px;font-size:13px}.mine .bubble{background:#718dff2c;border-radius:14px 4px 14px 14px}.bubble small{display:block;color:#9eabc4;font-size:10px;margin-top:5px}.composer{padding:12px;border-top:1px solid var(--line);display:flex;gap:9px}.composer input{min-width:0;flex:1;background:#ffffff0b;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:white;outline:none}.composer input:focus{border-color:#829bff}.send{border:0;background:linear-gradient(130deg,#668cff,#a16fff);border-radius:12px;padding:0 16px;font-weight:700}.setting-list{display:grid;gap:10px}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px}.setting b{font-size:13px}.setting p{margin:3px 0 0;color:var(--muted);font-size:11px}.switch{width:43px;height:24px;border:0;border-radius:99px;background:#48536b;padding:3px;flex-shrink:0;transition:.2s}.switch:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;transition:.2s}.switch.on{background:#718fff}.switch.on:after{transform:translateX(19px)}.select{background:#111a2b;color:white;border:1px solid var(--line);padding:8px 10px;border-radius:10px}.beta-banner{padding:22px;border-radius:18px;background:linear-gradient(120deg,#526fe533,#a15bff2a);border:1px solid #9a8dff55;margin-bottom:18px}.beta-banner h3{font-size:20px;margin:0 0 7px}.beta-banner p{color:#c1cbe0;font-size:13px;margin:0}.beta-form{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.beta-form input{flex:1;min-width:180px;background:#080d19aa;color:white;border:1px solid var(--line);padding:11px 13px;border-radius:11px;outline:none}.beta-note{font-size:11px;color:var(--muted);margin-top:10px}.room{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.room b{font-size:13px}.room span{font-size:11px;color:var(--muted)}.room button{background:#ffffff10;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-size:11px}.profile{display:flex;align-items:center;gap:14px;padding:17px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;margin-bottom:17px}.big-avatar{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#6e91ff,#bd7bff);font-size:20px;font-weight:800}.profile h3{margin:0;font-size:16px}.profile p{margin:3px 0 0;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1a2740;border:1px solid #7d9aff66;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#71809e;font-size:11px;padding:25px 0 0}footer b{color:#b6c5ff;letter-spacing:1px}.disclaimer{font-size:11px;color:#8390aa;margin-top:14px;padding:11px 13px;border-left:2px solid #718fff;background:#ffffff06;border-radius:0 10px 10px 0}
+@media(max-width:760px){.wrap{padding:17px 12px 35px}.top{margin-bottom:25px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px;border-radius:15px}.side-label,.side-bottom{display:none}.nav{white-space:nowrap;width:auto;padding:10px 12px}.content{padding:17px;min-height:550px}.cards{grid-template-columns:repeat(3,1fr)}.stat{padding:12px}.stat strong{font-size:18px}.hero h1{letter-spacing:-2px}.topright .pill:first-child{display:none}}@media(max-width:460px){.cards{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}.hero p{font-size:14px}.page-head{flex-direction:column}.msg{max-width:95%}}
+
+/* Animations et finitions supplémentaires */
+:root{--accent:#7895ff;--accent-glow:#7895ff66}
+button,.feature,.stat,.setting,.room,.nav,.logo,.avatar{transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.feature:hover,.stat:hover,.room:hover{transform:translateY(-3px);border-color:#91a9ff55;box-shadow:0 12px 30px #0003}
+.logo{animation:logoPulse 5s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{box-shadow:0 8px 30px #6c8cff55}50%{box-shadow:0 8px 42px #b16cff88}}
+.hero .eyebrow{animation:fadeUp .7s both}
+.hero h1{animation:fadeUp .85s .08s both}
+.hero p{animation:fadeUp .9s .16s both}
+.hero .actions{animation:fadeUp 1s .22s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.messages .msg{animation:messageIn .28s ease both}
+@keyframes messageIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.nav:active,.btn:active,.send:active{transform:scale(.97)}
+.switch:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.compact .content{padding:16px}
+body.compact .setting,body.compact .feature,body.compact .stat{padding:11px}
+body.large-text .content{font-size:17px}
+#chatWallpaper{display:none}
+.chatbox.wallpaper-blue{background:radial-gradient(ellipse at 80% 10%,#214d8055,transparent 55%),#080d19}
+.chatbox.wallpaper-purple{background:radial-gradient(ellipse at 75% 15%,#713a9b55,transparent 55%),#0b0917}
+.chatbox.wallpaper-plain{background:#080d19}
+.chatbox.bubbles-soft .bubble{border-radius:18px}
+.chatbox.bubbles-square .bubble{border-radius:5px}
+body.light-mode{--text:#172039;--muted:#5e6a84;--panel:rgba(255,255,255,.78);--panel2:rgba(30,50,90,.055);--line:rgba(40,55,90,.14);background:radial-gradient(ellipse at 15% 0%,#dce7ff 0,transparent 40%),#edf2ff;color:var(--text)}
+body.light-mode .glass{box-shadow:0 24px 70px #40508018}
+body.light-mode .btn:not(.primary),body.light-mode .nav{color:#53617c}
+body.light-mode .chatbox{background:#f7f9ff}
+body.light-mode .bubble{color:#172039;background:#e8edfa}
+body.light-mode .composer input,body.light-mode .beta-form input{color:#172039;background:#fff}
+body.light-mode .select{background:#fff;color:#172039}
+body.light-mode .setting p,body.light-mode .feature p{color:#65718a}
+@media(min-width:1000px){.content{padding:30px}.layout{gap:22px}.sidebar{padding:17px}.hero{margin-bottom:42px}}
+@media(max-width:760px){.sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}.nav{font-size:12px}.content{border-radius:18px}.chatbox{height:min(62vh,520px)}.composer{position:sticky;bottom:0;background:#0a1020dd;backdrop-filter:blur(12px)}}
+@media(max-width:420px){.wrap{padding-left:9px;padding-right:9px}.brand{font-size:18px}.logo{width:38px;height:38px}.content{padding:13px}.nav{padding:9px 10px}.nav .ico{width:auto}.cards{gap:8px}.stat strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">M</div><div>MSChat<div class="by">by Matiti</div></div></div>
+  <div class="topright"><span class="pill">Prototype interactif</span><span class="pill live">Démo disponible</span></div>
+</header>
+<section class="hero">
+  <div class="eyebrow">✦ L'expérience MSChat commence ici</div>
+  <h1>La messagerie, <span class="gradient">nouvelle génération.</span></h1>
+  <p>Découvre l'univers MSChat avant son lancement : aperçu de l'interface, fonctionnalités prévues, paramètres et première expérience de la bêta.</p>
+  <div class="actions"><button class="btn primary" onclick="showPage('chat')">Tester la démo ↗</button><button class="btn" onclick="showPage('features')">Découvrir MSChat</button></div>
+</section>
+<div class="layout">
+<aside class="sidebar glass">
+  <div class="side-label">EXPLORER</div>
+  <button class="nav active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span> Vue d'ensemble</button>
+  <button class="nav" data-page="chat" onclick="showPage('chat')"><span class="ico">◌</span> Messagerie démo</button>
+  <button class="nav" data-page="features" onclick="showPage('features')"><span class="ico">✧</span> Fonctionnalités</button>
+  <button class="nav" data-page="beta" onclick="showPage('beta')"><span class="ico">⚡</span> Accès bêta</button>
+  <div class="side-label">PERSONNALISATION</div>
+  <button class="nav" data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span> Paramètres</button>
+  <button class="nav" data-page="profile" onclick="showPage('profile')"><span class="ico">◎</span> Mon profil</button>
+  <div class="side-bottom"><b>MSChat Preview</b><p>Une première vision du projet. Les fonctionnalités évoluent avec le développement.</p></div>
+</aside>
+<main class="content glass">
+<section class="page active" id="home">
+  <div class="page-head"><div><h2>Bienvenue sur MSChat</h2><p class="sub">Le futur de tes conversations se prépare.</p></div><span class="tag">PREVIEW 0.1</span></div>
+  <div class="cards">
+    <div class="stat"><strong>01</strong><span>Prototype public</span></div><div class="stat"><strong>∞</strong><span>Possibilités à venir</span></div><div class="stat"><strong>β</strong><span>Bêta en préparation</span></div>
+  </div>
+  <h3 class="section-title">Un aperçu de l'expérience</h3>
+  <div class="feature-grid">
+    <div class="feature"><div class="ficon">💬</div><h3>Conversations fluides</h3><p>Une interface claire pour discuter en privé ou en groupe.</p></div>
+    <div class="feature"><div class="ficon">🎨</div><h3>Personnalisation</h3><p>Thèmes, apparence et préférences ajustables.</p></div>
+    <div class="feature"><div class="ficon">🔒</div><h3>Vie privée</h3><p>Des réglages de confidentialité pensés dès la conception.</p></div>
+    <div class="feature"><div class="ficon">🚀</div><h3>Multi-plateforme</h3><p>Une vision pour le web, Android et iOS.</p></div>
+  </div>
+  <div class="disclaimer">Cette page est une maquette de démonstration. Les comptes, messages et réglages ne sont pas envoyés vers un serveur.</div>
+</section>
+<section class="page" id="chat">
+  <div class="page-head"><div><h2>Messagerie de démonstration</h2><p class="sub">Envoie un message et teste l'interface localement.</p></div><span class="tag">MODE LOCAL</span></div>
+  <div class="chatbox">
+    <div class="chat-top"><div><b>✦ Salon de démonstration</b><div class="sub">Conversation fictive · Toi et MSBot</div></div><span class="live" style="font-size:11px">En ligne</span></div>
+    <div class="messages" id="messages">
+      <div class="msg"><div class="avatar">M</div><div class="bubble"><b>MSChat</b><br>Bienvenue dans la démo ! Tu peux envoyer un message pour tester le rendu. ✨<small>Maintenant</small></div></div>
+      <div class="msg mine"><div class="avatar">I</div><div class="bubble">L'interface est stylée !<small>Maintenant</small></div></div>
+      <div class="msg"><div class="avatar">M</div><div class="bubble"><b>MSChat</b><br>Merci ! Ce salon est une simulation locale, mais il donne un aperçu de l'expérience souhaitée.<small>Maintenant</small></div></div>
+    </div>
+    <form class="composer" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Écris ton message..." maxlength="500"><button class="send" type="submit">Envoyer</button></form>
+  </div>
+  <p class="beta-note">Astuce : appuie sur Entrée pour envoyer. Les messages restent uniquement dans cette page.</p>
+</section>
+<section class="page" id="features">
+  <div class="page-head"><div><h2>Ce qui est prévu</h2><p class="sub">La feuille de route envisagée pour MSChat.</p></div><span class="tag">ROADMAP</span></div>
+  <div class="feature-grid">
+    <div class="feature"><div class="ficon">💬</div><h3>Messages privés & groupes</h3><p>Discussions individuelles, groupes, réponses et réactions.</p></div>
+    <div class="feature"><div class="ficon">📎</div><h3>Partage de médias</h3><p>Envoi de photos, vidéos, fichiers et pièces jointes.</p></div>
+    <div class="feature"><div class="ficon">🎙️</div><h3>Audio & appels</h3><p>Réflexion autour des notes vocales et appels.</p></div>
+    <div class="feature"><div class="ficon">🌙</div><h3>Thèmes avancés</h3><p>Mode sombre, clair, accents et ambiance Liquid Glass.</p></div>
+    <div class="feature"><div class="ficon">🛡️</div><h3>Confidentialité</h3><p>Contrôle de visibilité, blocage et gestion des sessions.</p></div>
+    <div class="feature"><div class="ficon">🔔</div><h3>Notifications</h3><p>Alertes configurables et gestion du statut.</p></div>
+  </div>
+  <h3 class="section-title">Plateformes envisagées</h3>
+  <div class="room"><div><b>🌐 Version web</b><br><span>Accessible depuis un navigateur</span></div><span class="tag">Prévue</span></div>
+  <div class="room"><div><b>🤖 Android</b><br><span>Application mobile</span></div><span class="tag">Prévue</span></div>
+  <div class="room"><div><b>🍎 iOS</b><br><span>Application mobile</span></div><span class="tag">En réflexion</span></div>
+  <p class="beta-note">Cette roadmap présente des idées de fonctionnalités, pas des fonctions déjà disponibles.</p>
+</section>
+<section class="page" id="beta">
+  <div class="page-head"><div><h2>Programme bêta</h2><p class="sub">La première porte d'entrée vers MSChat.</p></div><span class="tag">EARLY ACCESS</span></div>
+  <div class="beta-banner"><div class="eyebrow">⚡ Accès anticipé</div><h3>Teste MSChat avant tout le monde.</h3><p>La bêta permettra de découvrir les premières fonctions, de repérer les bugs et de partager des retours pour faire évoluer le projet.</p></div>
+  <div class="setting-list">
+    <div class="setting"><div><b>Interface expérimentale</b><p>Découvrir les nouveautés en avant-première.</p></div><span class="tag">Prévu</span></div>
+    <div class="setting"><div><b>Retours & signalements</b><p>Faire remonter les problèmes rencontrés.</p></div><span class="tag">Prévu</span></div>
+    <div class="setting"><div><b>Accès aux testeurs</b><p>Ouverture progressive selon l'avancement.</p></div><span class="tag">À venir</span></div>
+  </div>
+  <h3 class="section-title">Manifester ton intérêt</h3>
+  <form class="beta-form" id="betaForm"><input id="betaName" placeholder="Ton pseudo (facultatif)" maxlength="30"><input id="betaEmail" type="email" placeholder="Ton e-mail (facultatif)"><button class="btn primary" type="submit">Je veux tester ↗</button></form>
+  <p class="beta-note">Démo uniquement : ce formulaire ne transmet ni n'enregistre tes informations. Il simule simplement une inscription.</p>
+</section>
+<section class="page" id="settings">
+  <div class="page-head"><div><h2>Paramètres</h2><p class="sub">Teste quelques préférences de l'interface.</p></div><span class="tag">APERÇU</span></div>
+  <h3 class="section-title">Apparence</h3>
+  <div class="setting-list">
+    <div class="setting"><div><b>Animations de l'interface</b><p>Effets de transition et éléments animés.</p></div><button class="switch on" aria-label="Animations" onclick="toggleSwitch(this)"></button></div>
+    <div class="setting"><div><b>Effet de verre (Liquid Glass)</b><p>Transparence et flou des panneaux.</p></div><button class="switch on" aria-label="Effet verre" onclick="toggleSwitch(this)"></button></div>
+    <div class="setting"><div><b>Réduire les mouvements</b><p>Limiter les animations décoratives.</p></div><button class="switch" aria-label="Réduire mouvements" onclick="toggleSwitch(this)"></button></div>
+    <div class="setting"><div><b>Afficher les aperçus</b><p>Prévisualiser les nouvelles fonctionnalités.</p></div><button class="switch on" aria-label="Aperçus" onclick="toggleSwitch(this)"></button></div>
+  </div>
+  <h3 class="section-title">Préférences</h3>
+  <div class="setting"><div><b>Langue</b><p>Langue de l'interface.</p></div><select class="select" onchange="toast('Langue de démo : '+this.value)"><option>Français</option><option>English</option><option>Español</option></select></div>
+  <div class="setting" style="margin-top:10px"><div><b>Thème</b><p>Style visuel de MSChat.</p></div><select class="select" onchange="changeTheme(this.value)"><option value="dark">Dark Glass</option><option value="blue">Midnight Blue</option><option value="violet">Violet Dream</option><option value="light">Pearl Light</option></select></div>
+  <h3 class="section-title">Personnalisation avancée</h3>
+  <div class="setting"><div><b>Couleur principale</b><p>Choisis la couleur d'accent de l'interface.</p></div><input aria-label="Couleur principale" type="color" value="#7895ff" onchange="setAccent(this.value)" style="width:45px;height:34px;background:transparent;border:0;cursor:pointer"></div>
+  <div class="setting" style="margin-top:10px"><div><b>Taille du texte</b><p>Ajuste la lisibilité des conversations.</p></div><select class="select" onchange="setTextSize(this.value)"><option value="14px">Petite</option><option value="15px" selected>Normale</option><option value="17px">Grande</option><option value="19px">Très grande</option></select></div>
+  <div class="setting" style="margin-top:10px"><div><b>Style des messages</b><p>Modifie la forme des bulles.</p></div><select class="select" onchange="setBubbleStyle(this.value)"><option value="rounded">Arrondies</option><option value="soft">Douces</option><option value="square">Carrées</option></select></div>
+  <div class="setting" style="margin-top:10px"><div><b>Fond des conversations</b><p>Choisis l'ambiance du salon de discussion.</p></div><select class="select" onchange="setChatWallpaper(this.value)"><option value="default">Nuit étoilée</option><option value="blue">Océan bleu</option><option value="purple">Nébuleuse violette</option><option value="plain">Sobre</option></select></div>
+  <div class="setting" style="margin-top:10px"><div><b>Interface compacte</b><p>Réduit les espaces pour afficher plus de contenu.</p></div><button class="switch" aria-label="Interface compacte" onclick="toggleCompact(this)"></button></div>
+  <div class="setting" style="margin-top:10px"><div><b>Afficher les heures</b><p>Afficher l'heure sous les messages de la démo.</p></div><button class="switch on" aria-label="Afficher les heures" onclick="toggleTimestamps(this)"></button></div>
+  <div class="setting" style="margin-top:10px"><div><b>Notifications sonores</b><p>Activer un retour sonore simulé dans la démo.</p></div><button class="switch" aria-label="Notifications sonores" onclick="toggleSwitch(this)"></button></div>
+  <div class="setting" style="margin-top:10px"><div><b>Envoyer avec Entrée</b><p>Entrée envoie, Maj + Entrée ajoute une ligne (aperçu).</p></div><button class="switch on" aria-label="Envoyer avec Entrée" onclick="toggleSwitch(this)"></button></div>
+  <h3 class="section-title">Confidentialité & compte</h3>
+  <div class="setting"><div><b>Statut en ligne visible</b><p>Contrôle l'affichage du statut dans cette maquette.</p></div><button class="switch on" aria-label="Statut en ligne" onclick="toggleSwitch(this)"></button></div>
+  <div class="setting" style="margin-top:10px"><div><b>Accusés de lecture</b><p>Simule l'affichage des confirmations de lecture.</p></div><button class="switch on" aria-label="Accusés de lecture" onclick="toggleSwitch(this)"></button></div>
+  <div class="setting" style="margin-top:10px"><div><b>Appareil</b><p>Disposition adaptative ordinateur, tablette et mobile.</p></div><span class="tag">Auto</span></div>
+  <p class="beta-note">Tous ces réglages sont des aperçus locaux : ils ne modifient aucun vrai compte et ne sont pas sauvegardés après fermeture.</p>
+</section>
+<section class="page" id="profile">
+  <div class="page-head"><div><h2>Mon profil</h2><p class="sub">Un exemple de profil utilisateur MSChat.</p></div><span class="tag">APERÇU</span></div>
+  <div class="profile"><div class="big-avatar">I</div><div><h3>Invite</h3><p>@invite · Compte invité de démonstration</p></div></div>
+  <div class="setting-list">
+    <div class="setting"><div><b>Nom affiché</b><p>Invite</p></div><span class="tag">Démo</span></div>
+    <div class="setting"><div><b>Identifiant</b><p>@invite</p></div><span class="tag">Démo</span></div>
+    <div class="setting"><div><b>Statut</b><p>Disponible pour discuter</p></div><span class="live" style="font-size:11px">En ligne</span></div>
+  </div>
+  <p class="disclaimer">Ce profil est fictif et sert uniquement à illustrer l'apparence possible d'un compte MSChat.</p>
+</section>
+</main>
+</div>
+<footer>Conçu pour présenter le projet <b>MSCHAT</b> · by Matiti<br>Une démo aujourd'hui, un projet qui grandit demain.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));}
+let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+
+function setAccent(value){
+  document.documentElement.style.setProperty('--accent',value);
+  document.documentElement.style.setProperty('--accent-glow',value+'66');
+  document.querySelectorAll('.primary,.send,.logo,.avatar,.big-avatar').forEach(el=>el.style.filter='hue-rotate(0deg)');
+  document.querySelectorAll('.primary,.send').forEach(el=>el.style.background='linear-gradient(110deg,'+value+',#a16fff)');
+  toast('Couleur personnalisée appliquée');
+}
+function setTextSize(value){document.querySelector('.content').style.fontSize=value;toast('Taille du texte modifiée')}
+function setBubbleStyle(value){
+  const box=document.querySelector('.chatbox');
+  box.classList.remove('bubbles-soft','bubbles-square');
+  if(value==='soft')box.classList.add('bubbles-soft');
+  if(value==='square')box.classList.add('bubbles-square');
+  toast('Style des bulles modifié');
+}
+function setChatWallpaper(value){
+  const box=document.querySelector('.chatbox');
+  box.classList.remove('wallpaper-blue','wallpaper-purple','wallpaper-plain');
+  if(value==='blue')box.classList.add('wallpaper-blue');
+  if(value==='purple')box.classList.add('wallpaper-purple');
+  if(value==='plain')box.classList.add('wallpaper-plain');
+  toast('Fond de conversation modifié');
+}
+function toggleCompact(el){el.classList.toggle('on');document.body.classList.toggle('compact',el.classList.contains('on'));toast('Affichage compact modifié')}
+function toggleTimestamps(el){
+  el.classList.toggle('on');
+  document.querySelectorAll('.bubble small').forEach(x=>x.style.display=el.classList.contains('on')?'block':'none');
+  toast('Affichage des heures modifié');
+}
+
+function toggleSwitch(el){el.classList.toggle('on');toast('Préférence modifiée (simulation)')}
+function changeTheme(v){document.body.classList.toggle('light-mode',v==='light');if(v==='blue'){document.body.style.background='radial-gradient(ellipse at 15% 0%,#193f63 0,transparent 40%),#070f1c'}else if(v==='violet'){document.body.style.background='radial-gradient(ellipse at 85% 0%,#54276f 0,transparent 42%),#10091c'}else if(v==='light'){document.body.style.background='radial-gradient(ellipse at 15% 0%,#dce7ff 0,transparent 40%),#edf2ff'}else{document.body.style.background='radial-gradient(ellipse at 15% 0%,#24376b 0,transparent 35%),radial-gradient(ellipse at 95% 35%,#3a1e5c 0,transparent 32%),#080c16'}toast('Thème appliqué à la démo')}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');const value=input.value.trim();if(!value)return;addMessage(value,true);input.value='';setTimeout(()=>addMessage('Message reçu ! Dans la vraie version de MSChat, cette conversation sera connectée aux autres utilisateurs. ✨',false),450)});
+function addMessage(text,mine){const box=document.getElementById('messages');const msg=document.createElement('div');msg.className='msg'+(mine?' mine':'');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=mine?'I':'M';const bubble=document.createElement('div');bubble.className='bubble';bubble.append(document.createTextNode(text));const time=document.createElement('small');time.textContent='À l’instant';bubble.append(time);msg.append(avatar,bubble);box.append(msg);box.scrollTop=box.scrollHeight}
+document.getElementById('betaForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('betaName').value.trim();toast('Merci'+(name?' '+name:'')+' ! Inscription simulée.');e.target.reset()});
+</script>
+</body>
+</html>
